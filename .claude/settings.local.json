@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xcodebuild -version)",
+      "Bash(xcodebuild -showsdks)",
+      "Bash(xcrun simctl *)",
+      "Bash(sw_vers)",
+      "Bash(system_profiler SPAudioDataType)",
+      "Bash(grep -E ':$|Input Source|Default Input Device|Input Channels')",
+      "Bash(osascript -e 'get volume settings')",
+      "Bash(SI=/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/SwiftUI.framework/Modules/SwiftUI.swiftmodule/arm64-apple-ios.swiftinterface; grep -nE 'func glassEffect|struct GlassEffectContainer|static var glass|static var glassProminent|struct Glass |func interactive|extension SwiftUICore.Shape|func tint.*Glass' \"$SI\" | head -30)",
+      "Bash(find /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/SwiftUI.framework -name '*.swiftinterface' 2>/dev/null | head -3)",
+      "Read(//Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/SwiftUICore.framework/Modules/SwiftUICore.swiftmodule/**)",
+      "Bash(xcodebuild -project GuitarTuner.xcodeproj -scheme GuitarTuner -configuration Debug -destination 'platform=iOS Simulator,id=799C459E-F00B-43B0-82BF-3999E809C100' -derivedDataPath /tmp/guitartuner-dd build)",
+      "Bash(swiftc -O -o /tmp/dsp_test GuitarTuner/PitchDetector.swift Scripts/dsp_test.swift)",
+      "Bash(/tmp/dsp_test)"
+    ]
+  }
+}
